@@ -1,0 +1,13 @@
+[project]
+name = "itunes-music-analysis"
+version = "0.1.0"
+description = "A Streamlit app for analyzing your iTunes music library"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit",
+    "pandas",
+    "altair",
+]
+
+[project.scripts]
+start = "streamlit run src/app.py"
