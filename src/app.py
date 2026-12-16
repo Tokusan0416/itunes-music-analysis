@@ -6,12 +6,19 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config.setting import ITUNES_XML_PATH, ARTISTS_MASTER_PATH, PAST_DATA_PATH, USE_COLS
+from config.setting import ITUNES_XML_PATH, ARTISTS_MASTER_PATH, PAST_DATA_PATH, USE_COLS, DATA_DIR
 from utils.loader import load_itunes_df
 from utils.aggregations import aggregate_metrics
+from utils.snapshot import should_snapshot, save_snapshot
 
 st.set_page_config(page_title="iTunes Music Explorer", layout="wide")
 st.title("iTunes Music Explorer")
+
+# --- Auto snapshot on startup ---
+SNAPSHOT_DIR = DATA_DIR / "snapshots"
+if should_snapshot(ITUNES_XML_PATH, SNAPSHOT_DIR):
+    saved = save_snapshot(ITUNES_XML_PATH, SNAPSHOT_DIR)
+    st.toast(f"New snapshot saved: {saved.name}")
 
 df = load_itunes_df(ITUNES_XML_PATH, ARTISTS_MASTER_PATH, PAST_DATA_PATH, USE_COLS)
 
